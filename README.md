@@ -226,7 +226,7 @@ npm run build      # produce the distributable build
 | `insert(doc): Promise<Document>` | Insert one document; auto-generates `_id` if absent. Returns the stored copy. |
 | `get(id): Promise<Document \| null>` | Fetch a single document by `_id`. |
 | `list(filter?): DocumentCursor` | Cursor over matches (snapshot at call time); async-iterable, with `.limit(n)` and `.toArray()`. Empty/omitted filter → all. |
-| `update(filter, changes): Promise<number>` | Apply `changes` to all matches (set / `inc` / `dec` / `unset`, dot-paths supported). Returns count modified. |
+| `update(filter, changes): Promise<UpdateResult>` | Apply `changes` to all matches (set / `inc` / `dec` / `unset`, dot-paths supported). Returns `{ numMatched }` — the number of matched documents, including those whose values are unchanged. |
 | `delete(id): Promise<boolean>` | Delete by `_id`. Returns whether it existed. |
 | `ensureIndex(spec, options?): Promise<void>` | Create an index (`1`/`-1`); `{ unique: true }` enforces uniqueness. Idempotent. |
 | `listIndexes(): IndexDescription[]` | Describe the defined indexes. |
@@ -260,7 +260,7 @@ A few building blocks are also exported for convenience and testing:
 Error classes (`DatabaseError` and its subclasses `CollectionAlreadyExistsError`,
 `CollectionNotFoundError`, `DuplicateKeyError`, `ImmutableFieldError`,
 `InvalidUpdateError`) and the `Document`, `Filter`, `IndexSpec`, `DatabaseInit`,
-`UpdateOperator` types are exported as well.
+`UpdateOperator`, `UpdateResult` types are exported as well.
 
 ## Behaviour & limitations
 
